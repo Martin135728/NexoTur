@@ -21,5 +21,5 @@ from core import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.presentacion, name='presentacion'),
-    path('catalogo/', views.catalogo, name='catalogo')
+    path('catalogo/', views.catalogo, name='catalogo'),
 ]
