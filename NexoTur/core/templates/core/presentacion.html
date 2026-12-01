@@ -53,7 +53,7 @@
 
         <div class="bento-grid">
           <article class="bento-card bento-large">
-            <div class="bento-img" style="background-image:url('https://images.unsplash.com/photo-1700677866571-43199bcbc593?q=80&w=1330&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
+            <img class="bento-img" src="https://images.unsplash.com/photo-1700677866571-43199bcbc593?q=80&w=1330&auto=format&fit=crop" alt="Torres del Paine">
             <div class="bento-text">
               <h3>Torres del Paine</h3>
               <p><i class="bi bi-geo-alt-fill icon-accent"></i> Magallanes, Chile</p>
@@ -64,7 +64,7 @@
 
           
           <article class="bento-card bento-medium">
-            <div class="bento-img" style="background-image:url('https://plus.unsplash.com/premium_photo-1661964149725-fbf14eabd38c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
+            <img class="bento-img" src="https://images.unsplash.com/photo-1700677866571-43199bcbc593?q=80&w=1330&auto=format&fit=crop" alt="Torres del Paine">
             <div class="bento-text">
               <h3>San Pedro de Atacama</h3>
               <p><i class="bi bi-geo-alt-fill icon-accent"></i> Antofagasta, Chile</p>
@@ -74,7 +74,7 @@
 
           
           <article class="bento-card bento-medium">
-            <div class="bento-img" style="background-image:url('https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')"></div>
+            <img class="bento-img" src="https://images.unsplash.com/photo-1700677866571-43199bcbc593?q=80&w=1330&auto=format&fit=crop" alt="Torres del Paine">
             <div class="bento-text">
               <h3>Rapa Nui</h3>
               <p><i class="bi bi-geo-alt-fill icon-accent"></i> Isla de Pascua, Chile</p>
@@ -98,12 +98,48 @@
     </section>
   </main>
 
-  <footer id="contacto" class="site-footer">
-    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-      <span class="fw-bold">NexoTur</span>
-      <span>contacto@nexotur.cl</span>
-      <span>&copy; 2026 NexoTur. Todos los derechos reservados.</span>
+  <footer id="contacto" class="pt-5 pb-4 text-white" style="background-color: #4E3124;">
+  <div class="container">
+    <div class="row g-4 pb-4 border-bottom" style="border-color: rgba(239, 230, 220, 0.15) !important;">
+      
+      <!-- Columna 1: Identidad -->
+      <div class="col-lg-5">
+        <h4 class="fw-bold mb-2" style="color: #EFE6DC;">NexoTur</h4>
+        <p class="small mb-0" style="color: rgba(239, 230, 220, 0.75); max-width: 360px;">
+          Plataforma de experiencias y turismo nacional. Planifica tus rutas con información actualizada y reservas inmediatas.
+        </p>
+      </div>
+
+      <!-- Columna 2: Enlaces -->
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold text-uppercase small mb-3" style="color: #D2B49C; letter-spacing: 0.5px;">Explorar</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+          <li><a href="#inicio" class="text-decoration-none footer-link">Inicio</a></li>
+          <li><a href="#destinos" class="text-decoration-none footer-link">Destinos destacados</a></li>
+          <li><a href="{% url 'catalogo' %}" class="text-decoration-none footer-link">Catálogo de experiencias</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Contacto -->
+      <div class="col-6 col-lg-4">
+        <h6 class="fw-bold text-uppercase small mb-3" style="color: #D2B49C; letter-spacing: 0.5px;">Contacto</h6>
+        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" style="color: rgba(239, 230, 220, 0.85);">
+          <li><i class="bi bi-envelope me-2" style="color: #B88351;"></i> contacto@nexotur.cl</li>
+          <li><i class="bi bi-geo-alt me-2" style="color: #B88351;"></i> Santiago, Chile</li>
+          <li class="pt-1 d-flex gap-3 fs-5">
+            <a href="#" class="footer-link"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-link"><i class="bi bi-whatsapp"></i></a>
+          </li>
+        </ul>
+      </div>
+
     </div>
+
+    <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small" style="color: rgba(239, 230, 220, 0.6);">
+      <span>© 2026 NexoTur. Todos los derechos reservados.</span>
+      <span>Proyecto Universitario — Ingeniería en Informática</span>
+    </div>
+  </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
