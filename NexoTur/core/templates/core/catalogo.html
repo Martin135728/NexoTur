@@ -113,7 +113,7 @@
                 
                 <!-- Imagen + Badges -->
                 <div class="position-relative">
-                  <img src="{{ exp.imagen.url }}" class="card-img-top" alt="{{ exp.nombre }}" style="height: 200px; object-fit: cover;">
+                  <img src="{{ exp.imagen }}" class="card-img-top" alt="{{ exp.nombre }}" style="height: 200px; object-fit: cover;">
                   
                   <!-- Categorías arriba izquierda -->
                   <div class="position-absolute top-0 start-0 p-2 d-flex flex-wrap gap-1">
@@ -141,7 +141,7 @@
 
                   <h5 class="card-title fw-bold mb-2" style="color: #4E3124;">{{ exp.nombre }}</h5>
                   
-                  <p class="card-text small text-muted flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                  <p class="card-text small text-muted flex-grow-1" style="display: -webkit-box; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
                     {{ exp.descripcion }}
                   </p>
 
@@ -162,7 +162,7 @@
                     <span class="d-block text-muted" style="font-size: 0.72rem;">Por persona</span>
                     <span class="fw-bold fs-5" style="color: #4E3124;">${{ exp.precio }}</span>
                   </div>
-                  <a href="{% url 'detalle' exp.id %}" class="btn btn-sm text-white fw-semibold px-3 py-2 rounded-pill" style="background-color: #B88351;">
+                  <a href="" class="btn btn-sm text-white fw-semibold px-3 py-2 rounded-pill" style="background-color: #B88351;">
                     Ver detalle
                   </a>
                 </div>
