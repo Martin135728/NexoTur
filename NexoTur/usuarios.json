@@ -1,0 +1,20 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$nDgddQAmHEg4O6EBBMUyNT$pgnFZVGH8zB5Is1ac36bKhPDc+/bYbHeTCCgWLDcGM4=",
+    "last_login": "2026-12-01T01:30:45.831Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@usmfalso.cl",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-01T00:50:08.979Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
