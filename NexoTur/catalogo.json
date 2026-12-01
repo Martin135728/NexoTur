@@ -1,0 +1,126 @@
+[
+{
+  "model": "core.categoria",
+  "pk": 1,
+  "fields": {
+    "nombre": "Aventura y Trekking",
+    "descripcion": "Actividades al aire libre de exigencia física como senderismo, escalada, rafting y exploración de rutas naturales."
+  }
+},
+{
+  "model": "core.categoria",
+  "pk": 2,
+  "fields": {
+    "nombre": "Gastronómico y Enoturismo",
+    "descripcion": "Experiencias centradas en la degustación de platos típicos, rutas del vino, visitas a viñedos y clases de cocina local."
+  }
+},
+{
+  "model": "core.categoria",
+  "pk": 3,
+  "fields": {
+    "nombre": "Cultural e Histórico",
+    "descripcion": "Recorridos por museos, barrios patrimoniales, sitios arqueológicos y talleres de tradiciones o artesanía local."
+  }
+},
+{
+  "model": "core.categoria",
+  "pk": 4,
+  "fields": {
+    "nombre": "Ecoturismo y Naturaleza",
+    "descripcion": "Observación de flora y fauna, visitas a parques nacionales y actividades enfocadas en la conservación ambiental."
+  }
+},
+{
+  "model": "core.categoria",
+  "pk": 5,
+  "fields": {
+    "nombre": "Bienestar y Descanso",
+    "descripcion": "Escapadas orientadas a la relajación, incluyendo termas naturales, retiros de yoga, spas y desconexión en entornos tranquilos."
+  }
+},
+{
+  "model": "core.experiencia",
+  "pk": 1,
+  "fields": {
+    "precio": 5000,
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "nombre": "Trekking Nocturno al Cerro La Campana",
+    "descripcion": "Ascenso guiado al atardecer con observación de flora nativa y vista panorámica nocturna del valle.",
+    "ubicacion": "Olmué, Región de Valparaíso",
+    "fecha": "2026-12-05",
+    "cupos_disponibles": 12,
+    "categorias": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "core.experiencia",
+  "pk": 2,
+  "fields": {
+    "precio": 30000,
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "nombre": "Ruta del Vino y Maridaje en Casablanca",
+    "descripcion": "Recorrido por tres viñas orgánicas con cata de cepas costeras y almuerzo campestre tradicional.",
+    "ubicacion": "Valle de Casablanca, Valparaíso",
+    "fecha": "2026-12-10",
+    "cupos_disponibles": 8,
+    "categorias": [
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "core.experiencia",
+  "pk": 3,
+  "fields": {
+    "precio": 180000,
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "nombre": "Tour Patrimonial por los Cerros de Valparaíso",
+    "descripcion": "Caminata guiada por ascensores históricos, murales de arte urbano y degustación en cafés locales.",
+    "ubicacion": "Cerro Alegre, Valparaíso",
+    "fecha": "2026-12-12",
+    "cupos_disponibles": 0,
+    "categorias": [
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "core.experiencia",
+  "pk": 4,
+  "fields": {
+    "precio": 140000,
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "nombre": "Caminata por el Glaciar Perito Moreno",
+    "descripcion": "Recorrido con crampones sobre hielo milenario y navegación frente a las paredes frontales del glaciar.",
+    "ubicacion": "El Calafate, Santa Cruz, Argentina",
+    "fecha": "2026-12-31",
+    "cupos_disponibles": 10,
+    "categorias": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "core.experiencia",
+  "pk": 5,
+  "fields": {
+    "precio": 10000,
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "nombre": "Aguas Termales y Relajación en La Fortuna",
+    "descripcion": "Jornada de descanso en piscinas termales naturales rodeadas de selva tropical al pie del volcán Arenal.",
+    "ubicacion": "La Fortuna, Alajuela, Costa Rica",
+    "fecha": "2027-03-18",
+    "cupos_disponibles": 12,
+    "categorias": [
+      5
+    ]
+  }
+}
+]
