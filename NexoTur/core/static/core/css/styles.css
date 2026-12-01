@@ -5,14 +5,22 @@
   --beige: #D2B49C;         
   --accent: #B88351;        
   --accent-hover: #9E6E42;
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
   background-color: var(--bg-dominant);
   color: var(--text-dark);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
 }
 
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.hero h1 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em; /* Ajuste sutil para que las serif grandes se vean más elegantes */
+}
 /* ===== Botones (solo color de acento) ===== */
 .btn-accent {
   background-color: var(--accent);
