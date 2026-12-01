@@ -1,0 +1,248 @@
+:root {
+  --bg-dominant: #EFE6DC;   
+  --white: #FFFFFF;        
+  --text-dark: #4E3124;     
+  --beige: #D2B49C;         
+  --accent: #B88351;        
+  --accent-hover: #9E6E42;
+}
+
+body {
+  background-color: var(--bg-dominant);
+  color: var(--text-dark);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ===== Botones (solo color de acento) ===== */
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+  font-weight: 600;
+}
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--white);
+}
+
+/* ===== Navbar ===== */
+.site-nav {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px); /* Efecto vidrio esmerilado sutil al hacer scroll */
+    border-bottom: 1px solid rgba(78, 49, 36, 0.08);
+    padding: 0.85rem 0;
+}
+
+.site-nav .navbar-brand {
+    color: var(--text-dark, #4E3124);
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-nav .navbar-nav {
+    gap: 1.5rem; /* Separa mejor Inicio, Destinos, Catálogo, Contacto */
+}
+
+.site-nav .nav-link {
+    color: var(--text-dark, #4E3124);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.4rem 0 !important;
+    transition: color 0.25s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: var(--accent, #B88351);
+}
+
+.site-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: var(--accent, #B88351);
+    transition: width 0.25s ease;
+    border-radius: 2px;
+}
+
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link.active::after {
+    width: 100%;
+}
+
+.site-nav .navbar-brand,
+.site-nav .nav-link { color: var(--text-dark); }
+.site-nav .nav-link:hover { color: var(--accent); }
+
+/* ===== Hero Full Bleed ===== */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 66px);   /* 66px ≈ alto de la navbar */
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.15)),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') center / cover no-repeat;
+  background-color: var(--text-dark); /* respaldo si falta la imagen */
+  color: var(--white);
+}
+.hero-title {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  max-width: 14ch;
+}
+.hero-subtitle {
+  font-size: 1.25rem;
+  max-width: 40ch;
+  margin: 1rem 0 2rem;
+}
+
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--accent, #B88351);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.35rem;
+    border-radius: 50px; 
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(184, 131, 81, 0.25);
+}
+
+.btn-login:hover {
+    background-color: #9e6d3f; 
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(184, 131, 81, 0.35);
+}
+
+/* ===== Sección Bento ===== */
+.bento-section {
+  background-color: var(--bg-dominant);
+  padding: 5rem 0;
+}
+.section-title {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+.section-lead {
+  margin-bottom: 2rem;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 240px;
+  gap: 1rem;
+}
+.bento-large { grid-column: span 2; grid-row: span 2; }
+.bento-medium { grid-column: span 1; grid-row: span 1; }
+.bento-wide { grid-column: 1 / -1; grid-row: span 1; }
+
+.bento-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(78, 49, 36, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(78, 49, 36, 0.16);
+}
+
+.bento-card:hover img {
+    transform: scale(1.06);
+}
+
+.bento-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.3s ease;
+}
+.bento-card:hover .bento-img { transform: scale(1.05); }
+
+.bento-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 3rem 1.5rem 1.25rem;
+  color: var(--white);
+  background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0));
+}
+.bento-text h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: .25rem; }
+.bento-text p { margin-bottom: .5rem; }
+.bento-large .bento-text h3 { font-size: 2rem; }
+
+.icon-accent { color: var(--accent); }
+.price-tag {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--white);
+  font-weight: 600;
+  font-size: .9rem;
+  padding: .25rem .75rem;
+  border-radius: 999px;
+}
+
+.price-badge {
+    background: rgba(20, 15, 12, 0.55);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Bloque ancho: tarjeta secundaria en beige */
+.bento-wide { background-color: var(--beige); }
+.bento-wide-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 2rem;
+  color: var(--text-dark);
+}
+.bento-wide-inner h3 { font-weight: 700; }
+
+
+.site-footer {
+  background-color: var(--text-dark);
+  color: var(--bg-dominant);
+  padding: 2rem 0;
+}
+
+@media (max-width: 991.98px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .bento-large { grid-column: span 2; grid-row: span 1; }
+  .bento-medium { grid-column: span 1; }
+}
+@media (max-width: 575.98px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-large, .bento-medium, .bento-wide { grid-column: 1 / -1; }
+  .bento-wide { grid-row: span 1; min-height: 240px; }
+  .bento-wide-inner { flex-direction: column; justify-content: center; text-align: center; padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-img { transition: none; }
+}
