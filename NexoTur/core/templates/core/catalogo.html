@@ -54,14 +54,12 @@
     <section class="py-5" style="background-color: var(--bg-cream, #EFE6DC); min-height: 85vh;">
   <div class="container">
     
-    <!-- Encabezado -->
     <div class="mb-4">
       <h1 class="fw-bold" style="color: var(--text-dark, #4E3124);">Catálogo de Experiencias</h1>
       <p class="text-muted">Explora nuestras actividades programadas, filtra por fecha o disponibilidad y planifica tu viaje.</p>
     </div>
 
     <div class="row g-4">
-      <!-- SIDEBAR DE FILTROS (RF02 y RF06) -->
       <aside class="col-lg-3">
         <form method="GET" class="p-4 rounded-4 bg-white shadow-sm border" style="border-color: rgba(78,49,36,0.1) !important;">
           <div class="d-flex justify-content-between align-items-center mb-3">
@@ -69,13 +67,11 @@
             <a href="{% url 'catalogo' %}" class="small text-decoration-none" style="color: #B88351;">Limpiar</a>
           </div>
 
-          <!-- Búsqueda por texto -->
           <div class="mb-3">
             <label class="form-label small fw-semibold">Buscar</label>
             <input type="text" name="q" value="{{ request.GET.q }}" class="form-control form-control-sm" placeholder="Ej. Trekking, Atacama...">
           </div>
 
-          <!-- Switches rápidos: Próximas (14 días) y Cupos -->
           <div class="mb-3 p-3 rounded-3" style="background-color: #FAF6F2;">
             <div class="form-check form-switch mb-2">
               <input class="form-check-input" type="checkbox" name="proximas" id="filtroProximas" {% if request.GET.proximas %}checked{% endif %}>
@@ -91,19 +87,16 @@
             </div>
           </div>
 
-          <!-- Ubicación -->
           <div class="mb-3">
             <label class="form-label small fw-semibold">Ubicación</label>
             <input type="text" name="ubicacion" value="{{ request.GET.ubicacion }}" class="form-control form-control-sm" placeholder="Ciudad o región">
           </div>
 
-          <!-- Fecha -->
           <div class="mb-3">
             <label class="form-label small fw-semibold">Fecha de actividad</label>
             <input type="date" name="fecha" value="{{ request.GET.fecha }}" class="form-control form-control-sm">
           </div>
 
-          <!-- Categorías (ManyToMany) -->
           <div class="mb-4">
             <label class="form-label small fw-semibold">Categorías</label>
             {% for categoria in categorias %}
@@ -121,18 +114,15 @@
         </form>
       </aside>
 
-      <!-- GRILLA UNIFORME DE EXPERIENCIAS -->
       <div class="col-lg-9">
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
           {% for exp in experiencias %}
             <div class="col">
               <article class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden catalog-card">
                 
-                <!-- Imagen + Badges -->
                 <div class="position-relative">
                   <img src="{{ exp.imagen }}" class="card-img-top" alt="{{ exp.nombre }}" style="height: 200px; object-fit: cover;">
                   
-                  <!-- Categorías arriba izquierda -->
                   <div class="position-absolute top-0 start-0 p-2 d-flex flex-wrap gap-1">
                     {% for cat in exp.categorias.all %}
                       <span class="badge rounded-pill" style="background: rgba(239,230,220,0.92); color: #4E3124; font-size: 0.7rem;">
@@ -141,7 +131,6 @@
                     {% endfor %}
                   </div>
 
-                  <!-- Badge Próxima (14 días) arriba derecha -->
                   {% if exp.es_proxima %}
                     <span class="badge rounded-pill position-absolute top-0 end-0 m-2" style="background: rgba(27, 73, 101, 0.9); font-size: 0.7rem;">
                       <i class="bi bi-cloud-sun"></i> Próxima
@@ -149,7 +138,6 @@
                   {% endif %}
                 </div>
 
-                <!-- Cuerpo -->
                 <div class="card-body d-flex flex-column">
                   <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
                     <span><i class="bi bi-geo-alt-fill" style="color: #B88351;"></i> {{ exp.ubicacion }}</span>
@@ -162,7 +150,6 @@
                     {{ exp.descripcion }}
                   </p>
 
-                  <!-- Indicador de Duración y Cupos (RF02) -->
                   <div class="d-flex justify-content-between align-items-center small mt-2 pt-2 border-top">
                     <span class="text-muted"><i class="bi bi-clock"></i> {{ exp.duracion }}</span>
                     {% if exp.cupos_disponibles > 0 %}
@@ -173,13 +160,12 @@
                   </div>
                 </div>
 
-                <!-- Footer de Tarjeta: Precio y Detalle -->
                 <div class="card-footer bg-white border-0 pt-0 pb-3 px-3 d-flex justify-content-between align-items-center">
                   <div>
                     <span class="d-block text-muted" style="font-size: 0.72rem;">Por persona</span>
                     <span class="fw-bold fs-5" style="color: #4E3124;">${{ exp.precio }}</span>
                   </div>
-                  <a href="" class="btn btn-sm text-white fw-semibold px-3 py-2 rounded-pill" style="background-color: #B88351;">
+                  <a href="{% url 'detalle' exp.id %}" class="btn btn-sm text-white fw-semibold px-3 py-2 rounded-pill" style="background-color: #B88351;">
                     Ver detalle
                   </a>
                 </div>
