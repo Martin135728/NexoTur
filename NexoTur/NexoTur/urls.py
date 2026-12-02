@@ -25,8 +25,8 @@ urlpatterns = [
     path('catalogo/', views.catalogo, name='catalogo'),
     path('detalle/<int:experiencia_id>/', views.detalle_experiencia, name='detalle'),
     path('login/', LoginView.as_view(
-        template_name='core/login.html',     # Ruta a tu archivo HTML
-        redirect_authenticated_user=True     # Si ya entró, lo redirige solo
+        template_name='core/login.html',   
+        redirect_authenticated_user=True    
     ), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
 ]
