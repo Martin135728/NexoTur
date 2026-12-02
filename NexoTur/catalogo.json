@@ -48,8 +48,12 @@
     "nombre": "Trekking Nocturno al Cerro La Campana",
     "descripcion": "Ascenso guiado al atardecer con observación de flora nativa y vista panorámica nocturna del valle.",
     "ubicacion": "Olmué, Región de Valparaíso",
+    "latitud": "-32.953600",
+    "longitud": "-71.119700",
     "fecha": "2026-12-05",
     "cupos_disponibles": 12,
+    "cupos_maximos": 20,
+    "duracion": 3,
     "categorias": [
       1,
       4
@@ -65,8 +69,12 @@
     "nombre": "Ruta del Vino y Maridaje en Casablanca",
     "descripcion": "Recorrido por tres viñas orgánicas con cata de cepas costeras y almuerzo campestre tradicional.",
     "ubicacion": "Valle de Casablanca, Valparaíso",
+    "latitud": "-33.320800",
+    "longitud": "-71.407200",
     "fecha": "2026-12-10",
     "cupos_disponibles": 8,
+    "cupos_maximos": 20,
+    "duracion": 3,
     "categorias": [
       2,
       3
@@ -82,8 +90,12 @@
     "nombre": "Tour Patrimonial por los Cerros de Valparaíso",
     "descripcion": "Caminata guiada por ascensores históricos, murales de arte urbano y degustación en cafés locales.",
     "ubicacion": "Cerro Alegre, Valparaíso",
+    "latitud": "-33.042800",
+    "longitud": "-71.627500",
     "fecha": "2026-12-12",
     "cupos_disponibles": 0,
+    "cupos_maximos": 20,
+    "duracion": 3,
     "categorias": [
       2,
       3
@@ -99,8 +111,12 @@
     "nombre": "Caminata por el Glaciar Perito Moreno",
     "descripcion": "Recorrido con crampones sobre hielo milenario y navegación frente a las paredes frontales del glaciar.",
     "ubicacion": "El Calafate, Santa Cruz, Argentina",
+    "latitud": "-50.496700",
+    "longitud": "-73.137700",
     "fecha": "2026-12-31",
     "cupos_disponibles": 10,
+    "cupos_maximos": 20,
+    "duracion": 3,
     "categorias": [
       1,
       4
@@ -116,8 +132,12 @@
     "nombre": "Aguas Termales y Relajación en La Fortuna",
     "descripcion": "Jornada de descanso en piscinas termales naturales rodeadas de selva tropical al pie del volcán Arenal.",
     "ubicacion": "La Fortuna, Alajuela, Costa Rica",
+    "latitud": "10.467800",
+    "longitud": "-84.642700",
     "fecha": "2027-03-18",
     "cupos_disponibles": 12,
+    "cupos_maximos": 20,
+    "duracion": 3,
     "categorias": [
       5
     ]
