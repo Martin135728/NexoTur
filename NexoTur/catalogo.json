@@ -4,23 +4,23 @@
   "pk": 1,
   "fields": {
     "nombre": "Aventura y Trekking",
-    "descripcion": "Actividades al aire libre de exigencia f√≠sica como senderismo, escalada, rafting y exploraci√≥n de rutas naturales."
+    "descripcion": "Actividades al aire libre de exigencia fÌsica como senderismo, escalada, rafting y exploraciÛn de rutas naturales."
   }
 },
 {
   "model": "core.categoria",
   "pk": 2,
   "fields": {
-    "nombre": "Gastron√≥mico y Enoturismo",
-    "descripcion": "Experiencias centradas en la degustaci√≥n de platos t√≠picos, rutas del vino, visitas a vi√±edos y clases de cocina local."
+    "nombre": "GastronÛmico y Enoturismo",
+    "descripcion": "Experiencias centradas en la degustaciÛn de platos tÌpicos, rutas del vino, visitas a viÒedos y clases de cocina local."
   }
 },
 {
   "model": "core.categoria",
   "pk": 3,
   "fields": {
-    "nombre": "Cultural e Hist√≥rico",
-    "descripcion": "Recorridos por museos, barrios patrimoniales, sitios arqueol√≥gicos y talleres de tradiciones o artesan√≠a local."
+    "nombre": "Cultural e HistÛrico",
+    "descripcion": "Recorridos por museos, barrios patrimoniales, sitios arqueolÛgicos y talleres de tradiciones o artesanÌa local."
   }
 },
 {
@@ -28,7 +28,7 @@
   "pk": 4,
   "fields": {
     "nombre": "Ecoturismo y Naturaleza",
-    "descripcion": "Observaci√≥n de flora y fauna, visitas a parques nacionales y actividades enfocadas en la conservaci√≥n ambiental."
+    "descripcion": "ObservaciÛn de flora y fauna, visitas a parques nacionales y actividades enfocadas en la conservaciÛn ambiental."
   }
 },
 {
@@ -36,7 +36,7 @@
   "pk": 5,
   "fields": {
     "nombre": "Bienestar y Descanso",
-    "descripcion": "Escapadas orientadas a la relajaci√≥n, incluyendo termas naturales, retiros de yoga, spas y desconexi√≥n en entornos tranquilos."
+    "descripcion": "Escapadas orientadas a la relajaciÛn, incluyendo termas naturales, retiros de yoga, spas y desconexiÛn en entornos tranquilos."
   }
 },
 {
@@ -44,10 +44,10 @@
   "pk": 1,
   "fields": {
     "precio": 5000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "imagen": "https://cdnx.jumpseller.com/out-chile/image/66086114/07jul-Salir_20de_20noche_20-_20Portada.jpg?1754059613",
     "nombre": "Trekking Nocturno al Cerro La Campana",
-    "descripcion": "Ascenso guiado al atardecer con observaci√≥n de flora nativa y vista panor√°mica nocturna del valle.",
-    "ubicacion": "Olmu√©, Regi√≥n de Valpara√≠so",
+    "descripcion": "Ascenso guiado al atardecer con observaciÛn de flora nativa y vista panor·mica nocturna del valle.",
+    "ubicacion": "OlmuÈ, RegiÛn de ValparaÌso",
     "latitud": "-32.953600",
     "longitud": "-71.119700",
     "fecha": "2026-12-05",
@@ -65,10 +65,10 @@
   "pk": 2,
   "fields": {
     "precio": 30000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "imagen": "https://destinochile.cl/wp-content/uploads/2019/06/ruta-casablanca-2.jpg",
     "nombre": "Ruta del Vino y Maridaje en Casablanca",
-    "descripcion": "Recorrido por tres vi√±as org√°nicas con cata de cepas costeras y almuerzo campestre tradicional.",
-    "ubicacion": "Valle de Casablanca, Valpara√≠so",
+    "descripcion": "Recorrido por tres viÒas org·nicas con cata de cepas costeras y almuerzo campestre tradicional.",
+    "ubicacion": "Valle de Casablanca, ValparaÌso",
     "latitud": "-33.320800",
     "longitud": "-71.407200",
     "fecha": "2026-12-10",
@@ -86,10 +86,10 @@
   "pk": 3,
   "fields": {
     "precio": 180000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
-    "nombre": "Tour Patrimonial por los Cerros de Valpara√≠so",
-    "descripcion": "Caminata guiada por ascensores hist√≥ricos, murales de arte urbano y degustaci√≥n en caf√©s locales.",
-    "ubicacion": "Cerro Alegre, Valpara√≠so",
+    "imagen": "https://images.unsplash.com/photo-1517956918805-bbacc31d5f81?q=80&w=1177&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "nombre": "Tour Patrimonial por los Cerros de ValparaÌso",
+    "descripcion": "Caminata guiada por ascensores histÛricos, murales de arte urbano y degustaciÛn en cafÈs locales.",
+    "ubicacion": "Cerro Alegre, ValparaÌso",
     "latitud": "-33.042800",
     "longitud": "-71.627500",
     "fecha": "2026-12-12",
@@ -107,9 +107,9 @@
   "pk": 4,
   "fields": {
     "precio": 140000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "imagen": "https://images.unsplash.com/photo-1577373482643-5c7ccf8f0ac9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     "nombre": "Caminata por el Glaciar Perito Moreno",
-    "descripcion": "Recorrido con crampones sobre hielo milenario y navegaci√≥n frente a las paredes frontales del glaciar.",
+    "descripcion": "Recorrido con crampones sobre hielo milenario y navegaciÛn frente a las paredes frontales del glaciar.",
     "ubicacion": "El Calafate, Santa Cruz, Argentina",
     "latitud": "-50.496700",
     "longitud": "-73.137700",
@@ -128,9 +128,9 @@
   "pk": 5,
   "fields": {
     "precio": 10000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
-    "nombre": "Aguas Termales y Relajaci√≥n en La Fortuna",
-    "descripcion": "Jornada de descanso en piscinas termales naturales rodeadas de selva tropical al pie del volc√°n Arenal.",
+    "imagen": "https://images.unsplash.com/photo-1628212094509-50706e8ffd4e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "nombre": "Aguas Termales y RelajaciÛn en La Fortuna",
+    "descripcion": "Jornada de descanso en piscinas termales naturales rodeadas de selva tropical al pie del volc·n Arenal.",
     "ubicacion": "La Fortuna, Alajuela, Costa Rica",
     "latitud": "10.467800",
     "longitud": "-84.642700",
