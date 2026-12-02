@@ -165,7 +165,7 @@
                         </ul>
 
                         {% if experiencia.cupos_disponibles > 0 %}
-                            <a href="" class="btn w-100 text-white fw-semibold py-3 rounded-pill shadow-sm" style="background-color: #B88351;">
+                            <a href="{% url 'reserva' experiencia.id %}" class="btn w-100 text-white fw-semibold py-3 rounded-pill shadow-sm" style="background-color: #B88351;">
                                 Reservar esta experiencia
                             </a>
                         {% else %}

@@ -133,3 +133,4 @@ MAILERS = {
 #Configuración de inicio de sesión
 LOGIN_REDIRECT_URL = 'presentacion'
 LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = 'login'

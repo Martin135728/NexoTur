@@ -26,13 +26,6 @@ class Experiencia(models.Model):
         return self.nombre
 
 class Reserva(models.Model):
-    nombre = models.CharField(max_length=200)
-    correo = models.EmailField()
-    telefono = models.CharField(max_length=20)
-    fecha_reserva = models.DateField()
-    cantidad_participantes = models.PositiveIntegerField()
-    costo_total = models.PositiveIntegerField()
-
     class Estado(models.TextChoices):
         CONFIRMADA = 'CONFIRMADA', 'Confirmada'
         CANCELADA = 'CANCELADA', 'Cancelada'
@@ -44,16 +37,33 @@ class Reserva(models.Model):
         null=True,
         blank=True,
     )
+    experiencia = models.ForeignKey(
+        Experiencia,
+        on_delete=models.CASCADE,
+        related_name='reservas',
+    )
+    nombre = models.CharField(max_length=200)
+    correo = models.EmailField()
+    telefono = models.CharField(max_length=20, blank=True, default='')
+    fecha_reserva = models.DateField(blank=True, null=True)
+    cantidad_participantes = models.PositiveIntegerField(default=1)
+    costo_total = models.PositiveIntegerField(blank=True, null=True)
     estado = models.CharField(
         max_length=20,
         choices=Estado.choices,
         default=Estado.CONFIRMADA,
     )
+
     def save(self, *args, **kwargs):
+        if self.usuario_id and not self.nombre:
+            self.nombre = self.usuario.get_full_name() or self.usuario.username
+        if self.usuario_id and not self.correo and self.usuario.email:
+            self.correo = self.usuario.email
         if self.experiencia_id and self.cantidad_participantes:
             self.costo_total = self.experiencia.precio * self.cantidad_participantes
         if not self.fecha_reserva:
             self.fecha_reserva = timezone.localdate()
         super().save(*args, **kwargs)
+
     def __str__(self):
-        return self.nombre
+        return f"{self.nombre} - {self.experiencia.nombre} ({self.cantidad_participantes} cupos)"

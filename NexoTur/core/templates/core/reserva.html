@@ -54,7 +54,7 @@
     </header>
 
     <main class="container py-5">
-        <h1 class="fw-bold mb-4" style="color: #4E3124;">Gestión de Reservas</h1>
+        <h1 class="fw-bold mb-4" style="color: #4E3124;">Reserva</h1>
 
         {% if messages %}
             <div class="mb-4">
@@ -121,51 +121,6 @@
             </section>
         {% endif %}
 
-        <section class="bg-white p-4 rounded-4 shadow-sm">
-            <h2 class="h4 fw-bold mb-3" style="color: #4E3124;">Mis reservas</h2>
-
-            {% if reservas %}
-                <div class="table-responsive">
-                    <table class="table align-middle">
-                        <thead>
-                            <tr>
-                                <th>Experiencia</th>
-                                <th>Fecha experiencia</th>
-                                <th>Participantes</th>
-                                <th>Costo total</th>
-                                <th>Estado</th>
-                                <th>Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for reserva in reservas %}
-                                <tr>
-                                    <td>{{ reserva.experiencia.nombre }}</td>
-                                    <td>{{ reserva.experiencia.fecha|date:"d M Y" }}</td>
-                                    <td>{{ reserva.cantidad_participantes }}</td>
-                                    <td>${{ reserva.costo_total }}</td>
-                                    <td>{{ reserva.get_estado_display }}</td>
-                                    <td>
-                                        {% if reserva.estado == "CONFIRMADA" %}
-                                            <form method="post" action="{% url 'cancelar_reserva' reserva.id %}" class="m-0">
-                                                {% csrf_token %}
-                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
-                                                    Cancelar reserva
-                                                </button>
-                                            </form>
-                                        {% else %}
-                                            <span class="text-muted small">Cancelada</span>
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            {% else %}
-                <p class="text-muted mb-0">Aún no tienes reservas registradas.</p>
-            {% endif %}
-        </section>
     </main>
 
     {% if experiencia %}

@@ -1,8 +1,10 @@
 from datetime import timedelta
-
-from django.shortcuts import render
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.shortcuts import get_object_or_404, render,redirect 
 from django.utils import timezone
-from .models import Experiencia, Categoria
+from .models import Experiencia, Categoria, Reserva
 from django.db.models import Q
 
 def presentacion(request):
@@ -62,4 +64,50 @@ def catalogo(request):
 
     return render(request, 'core/catalogo.html', context)
 
+@login_required
+def reserva(request, experiencia_id):
+    experiencia = get_object_or_404(Experiencia, id=experiencia_id)
 
+    if request.method == 'POST':
+        try:
+            cantidad = int(request.POST.get('cantidad_participantes', 1))
+        except (TypeError, ValueError):
+            messages.error(request, 'Ingresa una cantidad de cupos válida.')
+            return render(request, 'core/reserva.html', {'experiencia': experiencia})
+
+        telefono = request.POST.get('telefono', '').strip()
+        nombre_usuario = request.user.get_full_name() or request.user.username
+
+        if cantidad < 1:
+            messages.error(request, 'Debes reservar al menos 1 cupo.')
+            return render(request, 'core/reserva.html', {'experiencia': experiencia})
+
+        with transaction.atomic():
+            exp = Experiencia.objects.select_for_update().get(id=experiencia.id)
+
+            if cantidad > exp.cupos_disponibles:
+                messages.error(request, f'Solo quedan {exp.cupos_disponibles} cupos disponibles.')
+                return render(request, 'core/reserva.html', {'experiencia': exp})
+
+            Reserva.objects.create(
+                usuario=request.user,
+                experiencia=exp,
+                nombre=nombre_usuario,
+                correo=request.user.email or '',
+                telefono=telefono,
+                cantidad_participantes=cantidad,
+            )
+
+            exp.cupos_disponibles -= cantidad
+            exp.save(update_fields=['cupos_disponibles'])
+
+        messages.success(
+            request,
+            f'Reserva guardada a nombre de {nombre_usuario} por {cantidad} cupo(s).'
+        )
+        return redirect('detalle', experiencia_id=exp.id)
+
+    context = {
+        'experiencia': experiencia,
+    }
+    return render(request, 'core/reserva.html', context)
