@@ -6,6 +6,30 @@ from django.shortcuts import get_object_or_404, render,redirect
 from django.utils import timezone
 from .models import Experiencia, Categoria, Reserva
 from django.db.models import Q
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+from .serializers import ExperienciaSerializer
+
+class ExperienciaListAPIView(generics.ListAPIView):
+    serializer_class = ExperienciaSerializer
+    permission_classes = [AllowAny]
+    http_method_names = ['get']
+
+    def get_queryset(self):
+        queryset = Experiencia.objects.all()
+        categoria = self.request.query_params.get('categoria')
+        if categoria:
+            if categoria.isdigit():
+                queryset = queryset.filter(categorias__id=int(categoria)).distinct()
+            else:
+                queryset = queryset.filter(categorias__nombre__icontains=categoria).distinct()
+        return queryset
+
+class ExperienciaDetailAPIView(generics.RetrieveAPIView):
+    queryset = Experiencia.objects.all()
+    serializer_class = ExperienciaSerializer
+    permission_classes = [AllowAny]
+    http_method_names = ['get']
 
 def presentacion(request):
     return render(request, 'core/presentacion.html')

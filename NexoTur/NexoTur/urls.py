@@ -32,4 +32,6 @@ urlpatterns = [
         redirect_authenticated_user=True    
     ), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
+    path('api/experiencias/', views.ExperienciaListAPIView.as_view(), name='experiencia-list'),
+    path('api/experiencias/<int:pk>/', views.ExperienciaDetailAPIView.as_view(), name='experiencia-detail'),
 ]
