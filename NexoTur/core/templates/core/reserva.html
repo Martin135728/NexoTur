@@ -1,82 +1,89 @@
 {% load static %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservas | NexoTur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservas | NexoTurs | NexoTur</title>
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
 </head>
-<body>
+<body style="background-color: var(--bg-cream, #EFE6DC); min-height: 100vh;">
     <header>
-          <nav class="navbar navbar-expand-lg sticky-top site-nav">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#inicio">NexoTur</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-              aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#destinos">Destinos</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'catalogo' %}">Catálogo</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-        </ul>
-        {%if user.is_authenticated%}
-    <div class="d-flex align-items-center gap-3">
-        <span class="fw-semibold" style="color: #4E3124;">
-            <i class="bi bi-person-circle me-1"></i>
-            Bienvenido, {{ user.first_name|default:user.username }}
-        </span>
-
-        <form action="{% url 'logout' %}" method="post" class="m-0">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">
-                Cerrar sesión
-            </button>
-        </form>
-    </div>
-
-{% else %}
-    <a href="{% url 'login' %}" class="btn-login">
-        Iniciar sesión
-    </a>
-{% endif %}
-      </div>
-    </div>
-  </nav>
-
+        <nav class="navbar navbar-expand-lg sticky-top site-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="{% url 'presentacion' %}">NexoTur</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}#destinos">Destinos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'catalogo' %}">Catálogo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}#contacto">Contacto</a></li>
+                    </ul>
+                    {% if user.is_authenticated %}
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="fw-semibold" style="color: #4E3124;">
+                                <i class="bi bi-person-circle me-1"></i>
+                                Bienvenido, {{ user.first_name|default:user.username }}
+                            </span>
+                            <form action="{% url 'logout' %}" method="post" class="m-0">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">
+                                    Cerrar sesión
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn-login">
+                            <i class="bi bi-person-circle"></i> Iniciar sesión
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <main class="container">
-        <h1>Gestión de Reservas</h1>
+    <main class="container py-5">
+        <h1 class="fw-bold mb-4" style="color: #4E3124;">Gestión de Reservas</h1>
 
         {% if messages %}
-            <div class="mensajes">
+            <div class="mb-4">
                 {% for message in messages %}
-                    <p class="alerta {{ message.tags }}">{{ message }}</p>
+                    <div class="alert alert-info py-2 px-3 small rounded-3" role="alert">
+                        {{ message }}
+                    </div>
                 {% endfor %}
             </div>
         {% endif %}
 
         {% if experiencia %}
-            <section class="card-reserva">
-                <h2>Reservar experiencia: {{ experiencia.nombre }}</h2>
-                <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
-                <p><strong>Fecha:</strong> {{ experiencia.fecha }}</p>
-                <p><strong>Duración:</strong> {{ experiencia.duracion }} horas</p>
-                <p><strong>Precio por persona:</strong> ${{ experiencia.precio }}</p>
-                <p><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</p>
+            <section class="bg-white p-4 rounded-4 shadow-sm mb-5">
+                <h2 class="h4 fw-bold mb-3" style="color: #4E3124;">Reservar experiencia: {{ experiencia.nombre }}</h2>
+                <p class="mb-1"><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
+                <p class="mb-1"><strong>Fecha:</strong> {{ experiencia.fecha|date:"d M Y" }}</p>
+                <p class="mb-1"><strong>Duración:</strong> {{ experiencia.duracion }} horas</p>
+                <p class="mb-1"><strong>Precio por persona:</strong> ${{ experiencia.precio }}</p>
+                <p class="mb-3"><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</p>
 
                 {% if experiencia.cupos_disponibles > 0 %}
-                    <form method="post">
+                    <form method="post" class="row g-3">
                         {% csrf_token %}
 
-                        <div>
-                            <label for="cantidad_participantes">Cantidad de participantes:</label>
+                        <div class="col-md-6">
+                            <label for="cantidad_participantes" class="form-label small fw-semibold">Cantidad de participantes</label>
                             <input
                                 type="number"
+                                class="form-control"
                                 id="cantidad_participantes"
                                 name="cantidad_participantes"
                                 min="1"
@@ -86,10 +93,11 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="telefono">Teléfono de contacto:</label>
+                        <div class="col-md-6">
+                            <label for="telefono" class="form-label small fw-semibold">Teléfono de contacto</label>
                             <input
                                 type="text"
+                                class="form-control"
                                 id="telefono"
                                 name="telefono"
                                 placeholder="+56 9 1234 5678"
@@ -97,64 +105,70 @@
                             >
                         </div>
 
-                        <p>
-                            <strong>Total estimado:</strong>
-                            $<span id="total-estimado">{{ experiencia.precio }}</span>
-                        </p>
-
-                        <button type="submit">Confirmar reserva</button>
+                        <div class="col-12">
+                            <p class="fs-5 mb-2">
+                                <strong>Total estimado:</strong>
+                                $<span id="total-estimado">{{ experiencia.precio }}</span>
+                            </p>
+                            <button type="submit" class="btn text-white fw-semibold rounded-pill px-4" style="background-color: #B88351;">
+                                Confirmar reserva
+                            </button>
+                        </div>
                     </form>
                 {% else %}
-                    <p>No quedan cupos disponibles para esta experiencia.</p>
+                    <p class="text-danger fw-semibold mb-0">No quedan cupos disponibles para esta experiencia.</p>
                 {% endif %}
             </section>
         {% endif %}
 
-        <hr>
-
-        <section class="mis-reservas">
-            <h2>Mis reservas</h2>
+        <section class="bg-white p-4 rounded-4 shadow-sm">
+            <h2 class="h4 fw-bold mb-3" style="color: #4E3124;">Mis reservas</h2>
 
             {% if reservas %}
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Experiencia</th>
-                            <th>Fecha experiencia</th>
-                            <th>Participantes</th>
-                            <th>Costo total</th>
-                            <th>Estado</th>
-                            <th>Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for reserva in reservas %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
                             <tr>
-                                <td>{{ reserva.experiencia.nombre }}</td>
-                                <td>{{ reserva.experiencia.fecha }}</td>
-                                <td>{{ reserva.cantidad_participantes }}</td>
-                                <td>${{ reserva.costo_total }}</td>
-                                <td>{{ reserva.get_estado_display }}</td>
-                                <td>
-                                    {% if reserva.estado == "CONFIRMADA" %}
-                                        <form method="post" action="{% url 'cancelar_reserva' reserva.id %}">
-                                            {% csrf_token %}
-                                            <button type="submit">Cancelar reserva</button>
-                                        </form>
-                                    {% else %}
-                                        <span>Cancelada</span>
-                                    {% endif %}
-                                </td>
+                                <th>Experiencia</th>
+                                <th>Fecha experiencia</th>
+                                <th>Participantes</th>
+                                <th>Costo total</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {% for reserva in reservas %}
+                                <tr>
+                                    <td>{{ reserva.experiencia.nombre }}</td>
+                                    <td>{{ reserva.experiencia.fecha|date:"d M Y" }}</td>
+                                    <td>{{ reserva.cantidad_participantes }}</td>
+                                    <td>${{ reserva.costo_total }}</td>
+                                    <td>{{ reserva.get_estado_display }}</td>
+                                    <td>
+                                        {% if reserva.estado == "CONFIRMADA" %}
+                                            <form method="post" action="{% url 'cancelar_reserva' reserva.id %}" class="m-0">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">
+                                                    Cancelar reserva
+                                                </button>
+                                            </form>
+                                        {% else %}
+                                            <span class="text-muted small">Cancelada</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             {% else %}
-                <p>Aún no tienes reservas registradas.</p>
+                <p class="text-muted mb-0">Aún no tienes reservas registradas.</p>
             {% endif %}
         </section>
     </main>
 
+    {% if experiencia %}
     <script>
         const inputCantidad = document.getElementById("cantidad_participantes");
         const spanTotal = document.getElementById("total-estimado");
@@ -168,5 +182,6 @@
         }
     </script>
     {% endif %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
