@@ -67,7 +67,11 @@
     "precio": 30000,
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
     "nombre": "Ruta del Vino y Maridaje en Casablanca",
+<<<<<<< Updated upstream
     "descripcion": "Recorrido por tres viñas orgánicas con cata de cepas costeras y almuerzo campestre tradicional.",
+=======
+    "descripcion": "Recorrido por tres viñedos orgánicos con cata de cepas costeras y almuerzo campestre tradicional.",
+>>>>>>> Stashed changes
     "ubicacion": "Valle de Casablanca, Valparaíso",
     "latitud": "-33.320800",
     "longitud": "-71.407200",
@@ -86,7 +90,11 @@
   "pk": 3,
   "fields": {
     "precio": 180000,
+<<<<<<< Updated upstream
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+=======
+    "imagen": "https://images.unsplash.com/photo-1517956918805-bbacc31d5f81?q=80&w=1177&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+>>>>>>> Stashed changes
     "nombre": "Tour Patrimonial por los Cerros de Valparaíso",
     "descripcion": "Caminata guiada por ascensores históricos, murales de arte urbano y degustación en cafés locales.",
     "ubicacion": "Cerro Alegre, Valparaíso",
@@ -128,7 +136,11 @@
   "pk": 5,
   "fields": {
     "precio": 10000,
+<<<<<<< Updated upstream
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+=======
+    "imagen": "https://images.unsplash.com/photo-1628212094509-50706e8ffd4e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+>>>>>>> Stashed changes
     "nombre": "Aguas Termales y Relajación en La Fortuna",
     "descripcion": "Jornada de descanso en piscinas termales naturales rodeadas de selva tropical al pie del volcán Arenal.",
     "ubicacion": "La Fortuna, Alajuela, Costa Rica",
