@@ -11,6 +11,13 @@ def presentacion(request):
 def login_view(request):
     return render(request, 'core/login.html')
 
+def detalle_experiencia(request, experiencia_id):
+    experiencia = Experiencia.objects.get(id=experiencia_id)
+    context = {
+        'experiencia': experiencia
+    }
+    return render(request, 'core/detalle.html', context)
+
 def catalogo(request):
     experiencias = Experiencia.objects.all()
     categorias = Categoria.objects.all()
@@ -51,3 +58,5 @@ def catalogo(request):
     }
 
     return render(request, 'core/catalogo.html', context)
+
+
