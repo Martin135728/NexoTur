@@ -8,6 +8,9 @@ from django.db.models import Q
 def presentacion(request):
     return render(request, 'core/presentacion.html')
 
+def login_view(request):
+    return render(request, 'core/login.html')
+
 def catalogo(request):
     experiencias = Experiencia.objects.all()
     categorias = Categoria.objects.all()
