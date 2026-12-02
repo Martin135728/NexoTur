@@ -29,9 +29,26 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'catalogo' %}">Catálogo</a></li>
           <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
         </ul>
-        <a href="{% url 'login' %}" class="btn-login">
-            <i class="bi bi-person-circle"></i> Iniciar sesión
-        </a>
+        {%if user.is_authenticated%}
+    <div class="d-flex align-items-center gap-3">
+        <span class="fw-semibold" style="color: #4E3124;">
+            <i class="bi bi-person-circle me-1"></i>
+            Bienvenido, {{ user.first_name|default:user.username }}
+        </span>
+
+        <form action="{% url 'logout' %}" method="post" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+
+{% else %}
+    <a href="{% url 'login' %}" class="btn-login">
+        Iniciar sesión
+    </a>
+{% endif %}
       </div>
     </div>
   </nav>
@@ -51,9 +68,9 @@
         <h2 class="section-title">Destinos para empezar</h2>
         <p class="section-lead">Tres lugares que no te puedes perder.</p>
 
-        <div class="bento-grid">
+        <<div class="bento-grid">
           <article class="bento-card bento-large">
-            <img class="bento-img" src="https://images.unsplash.com/photo-1700677866571-43199bcbc593?q=80&w=1330&auto=format&fit=crop" alt="Torres del Paine">
+            <img class="bento-img" src="https://i5.walmartimages.com/seo/The-Torres-del-Paine-Mountains-Torres-del-Paine-Chile-Poster-Print-by-Skip-Brown-17-x-11_ed447045-a9a9-4f20-817d-dd8496a7b784.dbc89d55ddaa28d932c51e60830b3810.jpeg" alt="Torres del Paine">
             <div class="bento-text">
               <h3>Torres del Paine</h3>
               <p><i class="bi bi-geo-alt-fill icon-accent"></i> Magallanes, Chile</p>
