@@ -18,6 +18,9 @@ def detalle_experiencia(request, experiencia_id):
     }
     return render(request, 'core/detalle.html', context)
 
+def calcular_precio(experiencia, cantidad_participantes):
+    return experiencia.precio * cantidad_participantes
+
 def catalogo(request):
     experiencias = Experiencia.objects.all()
     categorias = Categoria.objects.all()

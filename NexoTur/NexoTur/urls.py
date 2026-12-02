@@ -17,11 +17,16 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from core import views
+from django.contrib.auth.views import LoginView, LogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.presentacion, name='presentacion'),
     path('catalogo/', views.catalogo, name='catalogo'),
-    path('login/', views.login_view, name='login'),
     path('detalle/<int:experiencia_id>/', views.detalle_experiencia, name='detalle')
+    path('login/', LoginView.as_view(
+        template_name='core/login.html',     # Ruta a tu archivo HTML
+        redirect_authenticated_user=True     # Si ya entró, lo redirige solo
+    ), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
 ]
