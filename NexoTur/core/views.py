@@ -11,6 +11,9 @@ def presentacion(request):
 def login_view(request):
     return render(request, 'core/login.html')
 
+def calcular_precio(experiencia, cantidad_participantes):
+    return experiencia.precio * cantidad_participantes
+
 def catalogo(request):
     experiencias = Experiencia.objects.all()
     categorias = Categoria.objects.all()
