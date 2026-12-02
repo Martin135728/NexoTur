@@ -1,11 +1,139 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reserva</title>
+    <title>Reservas | NexoTur</title>
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
 </head>
 <body>
-    
+    <header>
+        <nav>
+            <a href="{% url 'presentacion' %}">Inicio</a>
+            <a href="{% url 'catalogo' %}">Catálogo</a>
+            <a href="{% url 'mis_reservas' %}">Mis Reservas</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Gestión de Reservas</h1>
+
+        {% if messages %}
+            <div class="mensajes">
+                {% for message in messages %}
+                    <p class="alerta {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if experiencia %}
+            <section class="card-reserva">
+                <h2>Reservar experiencia: {{ experiencia.nombre }}</h2>
+                <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
+                <p><strong>Fecha:</strong> {{ experiencia.fecha }}</p>
+                <p><strong>Duración:</strong> {{ experiencia.duracion }} horas</p>
+                <p><strong>Precio por persona:</strong> ${{ experiencia.precio }}</p>
+                <p><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</p>
+
+                {% if experiencia.cupos_disponibles > 0 %}
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div>
+                            <label for="cantidad_participantes">Cantidad de participantes:</label>
+                            <input
+                                type="number"
+                                id="cantidad_participantes"
+                                name="cantidad_participantes"
+                                min="1"
+                                max="{{ experiencia.cupos_disponibles }}"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="telefono">Teléfono de contacto:</label>
+                            <input
+                                type="text"
+                                id="telefono"
+                                name="telefono"
+                                placeholder="+56 9 1234 5678"
+                                required
+                            >
+                        </div>
+
+                        <p>
+                            <strong>Total estimado:</strong>
+                            $<span id="total-estimado">{{ experiencia.precio }}</span>
+                        </p>
+
+                        <button type="submit">Confirmar reserva</button>
+                    </form>
+                {% else %}
+                    <p>No quedan cupos disponibles para esta experiencia.</p>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        <hr>
+
+        <section class="mis-reservas">
+            <h2>Mis reservas</h2>
+
+            {% if reservas %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Experiencia</th>
+                            <th>Fecha experiencia</th>
+                            <th>Participantes</th>
+                            <th>Costo total</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reserva in reservas %}
+                            <tr>
+                                <td>{{ reserva.experiencia.nombre }}</td>
+                                <td>{{ reserva.experiencia.fecha }}</td>
+                                <td>{{ reserva.cantidad_participantes }}</td>
+                                <td>${{ reserva.costo_total }}</td>
+                                <td>{{ reserva.get_estado_display }}</td>
+                                <td>
+                                    {% if reserva.estado == "CONFIRMADA" %}
+                                        <form method="post" action="{% url 'cancelar_reserva' reserva.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit">Cancelar reserva</button>
+                                        </form>
+                                    {% else %}
+                                        <span>Cancelada</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Aún no tienes reservas registradas.</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <script>
+        const inputCantidad = document.getElementById("cantidad_participantes");
+        const spanTotal = document.getElementById("total-estimado");
+        const precioUnitario = Number("{{ experiencia.precio }}");
+
+        if (inputCantidad && spanTotal) {
+            inputCantidad.addEventListener("input", () => {
+                const cantidad = Math.max(0, parseInt(inputCantidad.value || "0", 10));
+                spanTotal.textContent = (cantidad * precioUnitario).toLocaleString("es-CL");
+            });
+        }
+    </script>
+    {% endif %}
 </body>
 </html>
