@@ -135,3 +135,32 @@ def reserva(request, experiencia_id):
         'experiencia': experiencia,
     }
     return render(request, 'core/reserva.html', context)
+
+@login_required
+def mis_reservas(request):
+    reservas = (
+        Reserva.objects.filter(usuario=request.user)
+        .select_related('experiencia')
+        .order_by('-fecha_reserva', '-id')
+    )
+    return render(request, 'core/mis_reservas.html', {'reservas': reservas})
+
+
+@login_required
+def cancelar_reserva(request, reserva_id):
+    if request.method == 'POST':
+        with transaction.atomic():
+            reserva_obj = get_object_or_404(
+                Reserva.objects.select_related('experiencia'),
+                id=reserva_id,
+                usuario=request.user,
+            )
+            if reserva_obj.estado != Reserva.Estado.CANCELADA:
+                exp = Experiencia.objects.select_for_update().get(id=reserva_obj.experiencia_id)
+                exp.cupos_disponibles += reserva_obj.cantidad_participantes
+                exp.save(update_fields=['cupos_disponibles'])
+
+                reserva_obj.estado = Reserva.Estado.CANCELADA
+                reserva_obj.save(update_fields=['estado'])
+                messages.success(request, 'Reserva cancelada y cupos devueltos.')
+    return redirect('mis_reservas')
