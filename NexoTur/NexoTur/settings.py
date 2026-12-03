@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'core',
     'rest_framework',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -135,3 +136,13 @@ MAILERS = {
 LOGIN_REDIRECT_URL = 'presentacion'
 LOGOUT_REDIRECT_URL = 'login'
 LOGIN_URL = 'login'
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'API REST NexoTur',
+    'DESCRIPTION': 'Documentación oficial de endpoints, parámetros y respuestas de NexoTur.',
+    'VERSION': '1.0.0',
+}
