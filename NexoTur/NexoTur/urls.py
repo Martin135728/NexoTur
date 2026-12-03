@@ -28,10 +28,8 @@ urlpatterns = [
     path('login/', LoginView.as_view(
         template_name='core/login.html',redirect_authenticated_user=True), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
-     feature/html-mis-reservas
     path('mis-reservas/', views.mis_reservas, name='mis_reservas'),
     path('mis-reservas/<int:reserva_id>/cancelar/', views.cancelar_reserva, name='cancelar_reserva'),
     path('api/experiencias/', views.ExperienciaListAPIView.as_view(), name='experiencia-list'),
     path('api/experiencias/<int:pk>/', views.ExperienciaDetailAPIView.as_view(), name='experiencia-detail'),
-    main
 ]
