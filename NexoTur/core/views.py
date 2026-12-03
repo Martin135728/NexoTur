@@ -6,6 +6,115 @@ from django.shortcuts import get_object_or_404, render,redirect
 from django.utils import timezone
 from .models import Experiencia, Categoria, Reserva
 from django.db.models import Q
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+from .serializers import ExperienciaSerializer
+
+#imports para uso de API de clima
+import requests, json, urllib.request, urllib.parse
+
+
+def interpretar_codigo_clima(codigo):
+    codigos_wmo = {
+        0: ("Despejado", "bi-sun-fill"),
+        1: ("Mayormente despejado", "bi-sun"),
+        2: ("Parcialmente nublado", "bi-cloud-sun-fill"),
+        3: ("Nublado", "bi-clouds-fill"),
+        45: ("Niebla", "bi-cloud-fog2-fill"),
+        48: ("Niebla con escarcha", "bi-cloud-fog2-fill"),
+        51: ("Llovizna ligera", "bi-cloud-drizzle-fill"),
+        53: ("Llovizna moderada", "bi-cloud-drizzle-fill"),
+        55: ("Llovizna intensa", "bi-cloud-drizzle-fill"),
+        61: ("Lluvia ligera", "bi-cloud-rain-fill"),
+        63: ("Lluvia moderada", "bi-cloud-rain-fill"),
+        65: ("Lluvia intensa", "bi-cloud-rain-heavy-fill"),
+        71: ("Nieve ligera", "bi-snow"),
+        73: ("Nieve moderada", "bi-snow"),
+        75: ("Nieve intensa", "bi-snow2"),
+        80: ("Chubascos ligeros", "bi-cloud-rain"),
+        81: ("Chubascos moderados", "bi-cloud-rain-heavy"),
+        82: ("Chubascos violentos", "bi-cloud-rain-heavy-fill"),
+        95: ("Tormenta eléctrica", "bi-cloud-lightning-rain-fill"),
+        96: ("Tormenta con granizo", "bi-cloud-lightning-rain-fill"),
+        99: ("Tormenta fuerte con granizo", "bi-cloud-lightning-rain-fill"),
+    }
+    return codigos_wmo.get(codigo, ("Condición variable", "bi-cloud-sun"))
+
+def obtener_pronostico_experiencia(experiencia):
+    """
+    Consulta Open-Meteo desde el servidor solo si la experiencia ocurre
+    dentro de los próximos 14 días y tiene coordenadas válidas.
+    """
+    if experiencia.latitud is None or experiencia.longitud is None:
+        return None, None
+
+    hoy = timezone.localdate()
+    dias_restantes = (experiencia.fecha - hoy).days
+
+    # RF06: No consultar ni mostrar pronóstico fuera de los próximos 14 días
+    if dias_restantes < 0 or dias_restantes > 14:
+        return None, None
+
+    params = urllib.parse.urlencode({
+        "latitude": str(experiencia.latitud),
+        "longitude": str(experiencia.longitud),
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min",
+        "timezone": "auto",
+        "forecast_days": 16,
+    })
+    url = f"https://api.open-meteo.com/v1/forecast?{params}"
+
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "NexoTur/1.0"})
+        with urllib.request.urlopen(req, timeout=5) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+        daily = data.get("daily", {})
+        fechas = daily.get("time", [])
+        fecha_objetivo = experiencia.fecha.strftime("%Y-%m-%d")
+
+        if fecha_objetivo not in fechas:
+            return None, "No hay información meteorológica disponible para la fecha seleccionada."
+
+        idx = fechas.index(fecha_objetivo)
+        temp_min = daily["temperature_2m_min"][idx]
+        temp_max = daily["temperature_2m_max"][idx]
+        codigo_wmo = daily["weather_code"][idx]
+        descripcion, icono = interpretar_codigo_clima(codigo_wmo)
+
+        clima = {
+            "temp_min": temp_min,
+            "temp_max": temp_max,
+            "condicion": descripcion,
+            "icono": icono,
+            "fecha": experiencia.fecha,
+        }
+        return clima, None
+
+    except Exception:
+        # RF06: Gestionar indisponibilidad sin romper el funcionamiento de la página
+        return None, "El servicio meteorológico no está disponible en este momento."
+
+class ExperienciaListAPIView(generics.ListAPIView):
+    serializer_class = ExperienciaSerializer
+    permission_classes = [AllowAny]
+    http_method_names = ['get']
+
+    def get_queryset(self):
+        queryset = Experiencia.objects.all()
+        categoria = self.request.query_params.get('categoria')
+        if categoria:
+            if categoria.isdigit():
+                queryset = queryset.filter(categorias__id=int(categoria)).distinct()
+            else:
+                queryset = queryset.filter(categorias__nombre__icontains=categoria).distinct()
+        return queryset
+
+class ExperienciaDetailAPIView(generics.RetrieveAPIView):
+    queryset = Experiencia.objects.all()
+    serializer_class = ExperienciaSerializer
+    permission_classes = [AllowAny]
+    http_method_names = ['get']
 
 def presentacion(request):
     return render(request, 'core/presentacion.html')
@@ -15,8 +124,11 @@ def login_view(request):
 
 def detalle_experiencia(request, experiencia_id):
     experiencia = Experiencia.objects.get(id=experiencia_id)
+    clima, error_clima = obtener_pronostico_experiencia(experiencia)
     context = {
-        'experiencia': experiencia
+        'experiencia': experiencia,
+        'clima': clima,
+        'error_clima': error_clima,
     }
     return render(request, 'core/detalle.html', context)
 
@@ -111,3 +223,32 @@ def reserva(request, experiencia_id):
         'experiencia': experiencia,
     }
     return render(request, 'core/reserva.html', context)
+
+@login_required
+def mis_reservas(request):
+    reservas = (
+        Reserva.objects.filter(usuario=request.user)
+        .select_related('experiencia')
+        .order_by('-fecha_reserva', '-id')
+    )
+    return render(request, 'core/mis_reservas.html', {'reservas': reservas})
+
+
+@login_required
+def cancelar_reserva(request, reserva_id):
+    if request.method == 'POST':
+        with transaction.atomic():
+            reserva_obj = get_object_or_404(
+                Reserva.objects.select_related('experiencia'),
+                id=reserva_id,
+                usuario=request.user,
+            )
+            if reserva_obj.estado != Reserva.Estado.CANCELADA:
+                exp = Experiencia.objects.select_for_update().get(id=reserva_obj.experiencia_id)
+                exp.cupos_disponibles += reserva_obj.cantidad_participantes
+                exp.save(update_fields=['cupos_disponibles'])
+
+                reserva_obj.estado = Reserva.Estado.CANCELADA
+                reserva_obj.save(update_fields=['estado'])
+                messages.success(request, 'Reserva cancelada y cupos devueltos.')
+    return redirect('mis_reservas')

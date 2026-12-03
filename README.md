@@ -12,4 +12,5 @@ Plataforma web desarrollada en Django para la gestión y promoción turística.
 2. Activar entorno virtual: `.\venv\Scripts\Activate`
 3. Instalar dependencias: `pip install -r requirements.txt`
 4. Ejecutar migraciones (dentro de la carpeta `NexoTur`): `python manage.py migrate`
-5. Iniciar servidor: `python manage.py runserver`
+5. Ejecutar: `python manage.py loaddata catalogo.json` dentro de la carpeta ./NexoTur/NexoTur/
+6. Iniciar servidor: `python manage.py runserver`
