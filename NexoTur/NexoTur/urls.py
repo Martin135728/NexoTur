@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from core import views
 from django.contrib.auth.views import LoginView, LogoutView
+from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,11 +26,13 @@ urlpatterns = [
     path('catalogo/', views.catalogo, name='catalogo'),
     path('detalle/<int:experiencia_id>/', views.detalle_experiencia, name='detalle'),
     path('reserva/<int:experiencia_id>/', views.reserva, name='reserva'),
-    path('login/', LoginView.as_view(
-        template_name='core/login.html',redirect_authenticated_user=True), name='login'),
+    path('login/', LoginView.as_view(template_name='core/login.html',redirect_authenticated_user=True), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('mis-reservas/', views.mis_reservas, name='mis_reservas'),
     path('mis-reservas/<int:reserva_id>/cancelar/', views.cancelar_reserva, name='cancelar_reserva'),
     path('api/experiencias/', views.ExperienciaListAPIView.as_view(), name='experiencia-list'),
     path('api/experiencias/<int:pk>/', views.ExperienciaDetailAPIView.as_view(), name='experiencia-detail'),
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
+    path('api/swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
 ]

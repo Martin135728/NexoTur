@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,52 +10,55 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
 </head>
+
 <body>
-    <nav class="navbar navbar-expand-lg sticky-top site-nav">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'presentacion' %}">NexoTur</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}#destinos">Destinos</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="{% url 'catalogo' %}">Catálogo</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}#contacto">Contacto</a></li>
-                    {% if user.is_authenticated %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'mis_reservas' %}">Mis reservas</a>
-                    </li>
-                    {% endif %}
-                </ul>
+  <nav class="navbar navbar-expand-lg sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'presentacion' %}">NexoTur</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
+        aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}#destinos">Destinos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="{% url 'catalogo' %}">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'presentacion' %}#contacto">Contacto</a></li>
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'mis_reservas' %}">Mis reservas</a>
+          </li>
+          {% endif %}
+        </ul>
         {%if user.is_authenticated%}
-    <div class="d-flex align-items-center gap-3">
-        <span class="fw-semibold" style="color: #4E3124;">
+        <div class="d-flex align-items-center gap-3">
+          <span class="fw-semibold" style="color: #4E3124;">
             <i class="bi bi-person-circle me-1"></i>
             Bienvenido, {{ user.first_name|default:user.username }}
-        </span>
+          </span>
 
-        <form action="{% url 'logout' %}" method="post" class="m-0">
+          <form action="{% url 'logout' %}" method="post" class="m-0">
             {% csrf_token %}
             <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">
-                Cerrar sesión
+              Cerrar sesión
             </button>
-        </form>
-    </div>
-
-{% else %}
-    <a href="{% url 'login' %}" class="btn-login">
-        Iniciar sesión
-    </a>
-{% endif %}
-            </div>
+          </form>
         </div>
-      </nav>
+
+        {% else %}
+        <a href="{% url 'login' %}" class="btn-login">
+          Iniciar sesión
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
 
   <header id="inicio" class="hero">
     <div class="hero-content container">
@@ -64,7 +68,7 @@
     </div>
   </header>
 
-  
+
   <main>
     <section id="destinos" class="bento-section">
       <div class="container">
@@ -73,7 +77,9 @@
 
         <div class="bento-grid">
           <article class="bento-card bento-large">
-            <img class="bento-img" src="https://pumaadventures.com/wp-content/uploads/2020/04/trekking-nocturno03-1200x750.jpg" alt="Trekking Nocturno">
+            <img class="bento-img"
+              src="https://pumaadventures.com/wp-content/uploads/2020/04/trekking-nocturno03-1200x750.jpg"
+              alt="Trekking Nocturno">
             <div class="bento-text">
               <h3>Trekking Nocturno</h3>
               <p><i class="bi bi-geo-alt-fill icon-accent"></i> Olmué, Chile</p>
@@ -81,9 +87,11 @@
             </div>
           </article>
 
-          
+
           <article class="bento-card bento-medium">
-            <img class="bento-img" src="https://images.unsplash.com/photo-1736390739681-ab6580f53adc?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Glaciar Perito Moreno">
+            <img class="bento-img"
+              src="https://images.unsplash.com/photo-1736390739681-ab6580f53adc?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Glaciar Perito Moreno">
             <div class="bento-text">
               <h3>Glaciar Perito Moreno</h3>
               <p><i class="bi bi-geo-alt-fill icon-accent"></i> El Calafate, Argentina</p>
@@ -91,9 +99,11 @@
             </div>
           </article>
 
-          
+
           <article class="bento-card bento-medium">
-            <img class="bento-img" src="https://images.unsplash.com/photo-1595963178022-98bafc4dd550?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Aguas Termales La Fortuna">
+            <img class="bento-img"
+              src="https://images.unsplash.com/photo-1595963178022-98bafc4dd550?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Aguas Termales La Fortuna">
             <div class="bento-text">
               <h3>Aguas Termales La Fortuna</h3>
               <p><i class="bi bi-geo-alt-fill icon-accent"></i> La Fortuna, Alajuela, Costa Rica</p>
@@ -101,7 +111,7 @@
             </div>
           </article>
 
-          
+
           <article id="catalogo" class="bento-card bento-wide">
             <div class="bento-wide-inner">
               <div>
@@ -118,52 +128,57 @@
   </main>
 
   <footer id="contacto" class="pt-5 pb-4 text-white" style="background-color: #4E3124;">
-  <div class="container">
-    <div class="row g-4 pb-4 border-bottom" style="border-color: rgba(239, 230, 220, 0.15) !important;">
-      
-      <!-- Columna 1: Identidad -->
-      <div class="col-lg-5">
-        <h4 class="fw-bold mb-2" style="color: #EFE6DC;">NexoTur</h4>
-        <p class="small mb-0" style="color: rgba(239, 230, 220, 0.75); max-width: 360px;">
-          Plataforma de experiencias y turismo nacional. Planifica tus rutas con información actualizada y reservas inmediatas.
-        </p>
-        <a href="{% url 'experiencia-list' %}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
-          <i class="bi bi-braces me-2"></i>API REST
-        </a>
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom" style="border-color: rgba(239, 230, 220, 0.15) !important;">
+
+        <!-- Columna 1: Identidad -->
+        <div class="col-lg-5">
+          <h4 class="fw-bold mb-2" style="color: #EFE6DC;">NexoTur</h4>
+          <p class="small mb-0" style="color: rgba(239, 230, 220, 0.75); max-width: 360px;">
+            Plataforma de experiencias y turismo nacional. Planifica tus rutas con información actualizada y reservas
+            inmediatas.
+          </p>
+          <a href="{% url 'experiencia-list' %}" target="_blank" rel="noopener noreferrer"
+            class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+            <i class="bi bi-braces me-2"></i>API REST
+          </a>
+        </div>
+
+        <!-- Columna 2: Enlaces -->
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold text-uppercase small mb-3" style="color: #D2B49C; letter-spacing: 0.5px;">Explorar</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="#inicio" class="text-decoration-none footer-link">Inicio</a></li>
+            <li><a href="#destinos" class="text-decoration-none footer-link">Destinos destacados</a></li>
+            <li><a href="{% url 'catalogo' %}" class="text-decoration-none footer-link">Catálogo de experiencias</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div class="col-6 col-lg-4">
+          <h6 class="fw-bold text-uppercase small mb-3" style="color: #D2B49C; letter-spacing: 0.5px;">Contacto</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" style="color: rgba(239, 230, 220, 0.85);">
+            <li><i class="bi bi-envelope me-2" style="color: #B88351;"></i> contacto@nexotur.cl</li>
+            <li><i class="bi bi-geo-alt me-2" style="color: #B88351;"></i> Santiago, Chile</li>
+            <li class="pt-1 d-flex gap-3 fs-5">
+              <a href="#" class="footer-link"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="footer-link"><i class="bi bi-whatsapp"></i></a>
+            </li>
+          </ul>
+        </div>
+
       </div>
 
-      <!-- Columna 2: Enlaces -->
-      <div class="col-6 col-lg-3">
-        <h6 class="fw-bold text-uppercase small mb-3" style="color: #D2B49C; letter-spacing: 0.5px;">Explorar</h6>
-        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-          <li><a href="#inicio" class="text-decoration-none footer-link">Inicio</a></li>
-          <li><a href="#destinos" class="text-decoration-none footer-link">Destinos destacados</a></li>
-          <li><a href="{% url 'catalogo' %}" class="text-decoration-none footer-link">Catálogo de experiencias</a></li>
-        </ul>
+      <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small"
+        style="color: rgba(239, 230, 220, 0.6);">
+        <span>© 2026 NexoTur. Todos los derechos reservados.</span>
+        <span>Proyecto Universitario — Ingeniería en Informática</span>
       </div>
-
-      <!-- Columna 3: Contacto -->
-      <div class="col-6 col-lg-4">
-        <h6 class="fw-bold text-uppercase small mb-3" style="color: #D2B49C; letter-spacing: 0.5px;">Contacto</h6>
-        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0" style="color: rgba(239, 230, 220, 0.85);">
-          <li><i class="bi bi-envelope me-2" style="color: #B88351;"></i> contacto@nexotur.cl</li>
-          <li><i class="bi bi-geo-alt me-2" style="color: #B88351;"></i> Santiago, Chile</li>
-          <li class="pt-1 d-flex gap-3 fs-5">
-            <a href="#" class="footer-link"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="footer-link"><i class="bi bi-whatsapp"></i></a>
-          </li>
-        </ul>
-      </div>
-
     </div>
-
-    <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small" style="color: rgba(239, 230, 220, 0.6);">
-      <span>© 2026 NexoTur. Todos los derechos reservados.</span>
-      <span>Proyecto Universitario — Ingeniería en Informática</span>
-    </div>
-  </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

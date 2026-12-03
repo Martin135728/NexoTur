@@ -9,10 +9,10 @@ from django.db.models import Q
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
 from .serializers import ExperienciaSerializer
+from drf_spectacular.utils import extend_schema
 
 #imports para uso de API de clima
 import requests, json, urllib.request, urllib.parse
-
 
 def interpretar_codigo_clima(codigo):
     codigos_wmo = {
@@ -41,17 +41,12 @@ def interpretar_codigo_clima(codigo):
     return codigos_wmo.get(codigo, ("Condición variable", "bi-cloud-sun"))
 
 def obtener_pronostico_experiencia(experiencia):
-    """
-    Consulta Open-Meteo desde el servidor solo si la experiencia ocurre
-    dentro de los próximos 14 días y tiene coordenadas válidas.
-    """
     if experiencia.latitud is None or experiencia.longitud is None:
         return None, None
 
     hoy = timezone.localdate()
     dias_restantes = (experiencia.fecha - hoy).days
 
-    # RF06: No consultar ni mostrar pronóstico fuera de los próximos 14 días
     if dias_restantes < 0 or dias_restantes > 14:
         return None, None
 
@@ -60,7 +55,7 @@ def obtener_pronostico_experiencia(experiencia):
         "longitude": str(experiencia.longitud),
         "daily": "weather_code,temperature_2m_max,temperature_2m_min",
         "timezone": "auto",
-        "forecast_days": 16,
+        "forecast_days": 14,
     })
     url = f"https://api.open-meteo.com/v1/forecast?{params}"
 
@@ -92,9 +87,12 @@ def obtener_pronostico_experiencia(experiencia):
         return clima, None
 
     except Exception:
-        # RF06: Gestionar indisponibilidad sin romper el funcionamiento de la página
         return None, "El servicio meteorológico no está disponible en este momento."
 
+@extend_schema(
+    summary="Listar experiencias turísticas",
+    description="Retorna el catálogo completo de experiencias disponibles en NexoTur en formato JSON.",
+)
 class ExperienciaListAPIView(generics.ListAPIView):
     serializer_class = ExperienciaSerializer
     permission_classes = [AllowAny]
@@ -110,6 +108,10 @@ class ExperienciaListAPIView(generics.ListAPIView):
                 queryset = queryset.filter(categorias__nombre__icontains=categoria).distinct()
         return queryset
 
+@extend_schema(
+    summary="Detalle de una experiencia turística",
+    description="Retorna la información detallada de una experiencia específica según su ID.",
+)
 class ExperienciaDetailAPIView(generics.RetrieveAPIView):
     queryset = Experiencia.objects.all()
     serializer_class = ExperienciaSerializer
@@ -165,8 +167,9 @@ def catalogo(request):
     if fecha:
         experiencias = experiencias.filter(fecha=fecha)
 
-    if categorias_seleccionadas:
-        experiencias = experiencias.filter(categorias__id__in=categorias_seleccionadas).distinct()
+    categorias_validas = [c for c in categorias_seleccionadas if c.isdigit()]
+    if categorias_validas:
+        experiencias = experiencias.filter(categorias__id__in=categorias_validas).distinct()
   
     context = {
         'experiencias': experiencias,
@@ -217,7 +220,7 @@ def reserva(request, experiencia_id):
             request,
             f'Reserva guardada a nombre de {nombre_usuario} por {cantidad} cupo(s).'
         )
-        return redirect('detalle', experiencia_id=exp.id)
+        return redirect('detalle', experiencia_id=exp.id)   
 
     context = {
         'experiencia': experiencia,
@@ -238,11 +241,7 @@ def mis_reservas(request):
 def cancelar_reserva(request, reserva_id):
     if request.method == 'POST':
         with transaction.atomic():
-            reserva_obj = get_object_or_404(
-                Reserva.objects.select_related('experiencia'),
-                id=reserva_id,
-                usuario=request.user,
-            )
+            reserva_obj = get_object_or_404(Reserva.objects.select_related('experiencia'),id=reserva_id,usuario=request.user,)
             if reserva_obj.estado != Reserva.Estado.CANCELADA:
                 exp = Experiencia.objects.select_for_update().get(id=reserva_obj.experiencia_id)
                 exp.cupos_disponibles += reserva_obj.cantidad_participantes

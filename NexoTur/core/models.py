@@ -48,11 +48,7 @@ class Reserva(models.Model):
     fecha_reserva = models.DateField(blank=True, null=True)
     cantidad_participantes = models.PositiveIntegerField(default=1)
     costo_total = models.PositiveIntegerField(blank=True, null=True)
-    estado = models.CharField(
-        max_length=20,
-        choices=Estado.choices,
-        default=Estado.CONFIRMADA,
-    )
+    estado = models.CharField(max_length=20,choices=Estado.choices,default=Estado.CONFIRMADA,)
 
     def save(self, *args, **kwargs):
         if self.usuario_id and not self.nombre:
