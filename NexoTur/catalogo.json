@@ -44,7 +44,7 @@
   "pk": 1,
   "fields": {
     "precio": 5000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "imagen": "https://cdnx.jumpseller.com/out-chile/image/66086114/07jul-Salir_20de_20noche_20-_20Portada.jpg?1754059613",
     "nombre": "Trekking Nocturno al Cerro La Campana",
     "descripcion": "Ascenso guiado al atardecer con observación de flora nativa y vista panorámica nocturna del valle.",
     "ubicacion": "Olmué, Región de Valparaíso",
@@ -65,7 +65,7 @@
   "pk": 2,
   "fields": {
     "precio": 30000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "imagen": "https://destinochile.cl/wp-content/uploads/2019/06/ruta-casablanca-2.jpg",
     "nombre": "Ruta del Vino y Maridaje en Casablanca",
     "descripcion": "Recorrido por tres viñedos orgánicos con cata de cepas costeras y almuerzo campestre tradicional.",
     "ubicacion": "Valle de Casablanca, Valparaíso",
@@ -107,7 +107,7 @@
   "pk": 4,
   "fields": {
     "precio": 140000,
-    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC-Iejvc8MqB5KercQlsoG2JQGBKdzBh2HpMW7-Mt7gnyI6gNa-aea3Tk&s=10",
+    "imagen": "https://images.unsplash.com/photo-1577373482643-5c7ccf8f0ac9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     "nombre": "Caminata por el Glaciar Perito Moreno",
     "descripcion": "Recorrido con crampones sobre hielo milenario y navegación frente a las paredes frontales del glaciar.",
     "ubicacion": "El Calafate, Santa Cruz, Argentina",
