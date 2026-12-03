@@ -19,8 +19,6 @@ from django.urls import path
 from core import views
 from django.contrib.auth.views import LoginView, LogoutView
 
-LOGIN_URL = 'login'
-
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.presentacion, name='presentacion'),
@@ -28,8 +26,8 @@ urlpatterns = [
     path('detalle/<int:experiencia_id>/', views.detalle_experiencia, name='detalle'),
     path('reserva/<int:experiencia_id>/', views.reserva, name='reserva'),
     path('login/', LoginView.as_view(
-        template_name='core/login.html',   
-        redirect_authenticated_user=True    
-    ), name='login'),
+        template_name='core/login.html',redirect_authenticated_user=True), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
+    path('mis-reservas/', views.mis_reservas, name='mis_reservas'),
+    path('mis-reservas/<int:reserva_id>/cancelar/', views.cancelar_reserva, name='cancelar_reserva'),
 ]
