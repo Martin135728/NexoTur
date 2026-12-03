@@ -51,7 +51,7 @@
     "latitud": "-32.953600",
     "longitud": "-71.119700",
     "fecha": "2026-12-05",
-    "cupos_disponibles": 12,
+    "cupos_disponibles": 10,
     "cupos_maximos": 20,
     "duracion": 3,
     "categorias": [
@@ -114,7 +114,7 @@
     "latitud": "-50.496700",
     "longitud": "-73.137700",
     "fecha": "2026-12-31",
-    "cupos_disponibles": 10,
+    "cupos_disponibles": 9,
     "cupos_maximos": 20,
     "duracion": 3,
     "categorias": [
@@ -141,6 +141,36 @@
     "categorias": [
       5
     ]
+  }
+},
+{
+  "model": "core.reserva",
+  "pk": 1,
+  "fields": {
+    "usuario": 2,
+    "experiencia": 1,
+    "nombre": "lucasSans",
+    "correo": "",
+    "telefono": "123",
+    "fecha_reserva": "2026-12-03",
+    "cantidad_participantes": 2,
+    "costo_total": 10000,
+    "estado": "CONFIRMADA"
+  }
+},
+{
+  "model": "core.reserva",
+  "pk": 2,
+  "fields": {
+    "usuario": 2,
+    "experiencia": 4,
+    "nombre": "lucasSans",
+    "correo": "",
+    "telefono": "123",
+    "fecha_reserva": "2026-12-03",
+    "cantidad_participantes": 1,
+    "costo_total": 140000,
+    "estado": "CONFIRMADA"
   }
 }
 ]

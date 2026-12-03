@@ -4,7 +4,7 @@
   "pk": 1,
   "fields": {
     "password": "pbkdf2_sha256$1500000$nDgddQAmHEg4O6EBBMUyNT$pgnFZVGH8zB5Is1ac36bKhPDc+/bYbHeTCCgWLDcGM4=",
-    "last_login": "2026-12-01T01:30:45.831Z",
+    "last_login": "2026-12-03T03:22:16.920Z",
     "is_superuser": true,
     "username": "admin",
     "first_name": "",
@@ -14,6 +14,26 @@
     "is_active": true,
     "date_joined": "2026-12-01T00:50:08.979Z",
     "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$wIS3f6AXYjgNlPPEM3dSZi$EjVrsBBW3AsLHzqKJFftAFYrTwT7P5/pAk9FdlYVAx8=",
+    "last_login": "2026-12-03T03:25:09.278Z",
+    "is_superuser": false,
+    "username": "lucasSans",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-03T03:24:35Z",
+    "groups": [
+      1
+    ],
     "user_permissions": []
   }
 }
